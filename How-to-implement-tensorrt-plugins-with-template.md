@@ -1,8 +1,8 @@
 ## Overview
 
-TensorRT already support most of common neural network layer such as convolution, pooling and BN, in practical deployment, there are still a lot of operation that it doesn't support. So TensorRT provide interface which we can write our custom plugin for support our custom layer. the remains of this article I will introduce how to write your custom plugin in c++, since tiny-tensorrt support python with pybind11, so if you use python interface, you still need to write your custom plugin in c++. after reading this tutorial. you can use plugin/PReLUPlugin as your template, and write your implementation according to my comments.
+Cute sample plugin is a good start to write your plugin: https://github.com/zerollzeng/tiny-tensorrt/blob/master/plugin/CuteSamplePlugin
 
-## Class we need
+TensorRT already support most of common neural network layer such as convolution, pooling and BN, in practical deployment, there are still a lot of operation that it doesn't support. So TensorRT provide interface which we can write our custom plugin for support our custom layer. the remains of this article I will introduce how to write your custom plugin in c++, since tiny-tensorrt support python with pybind11, so if you use python interface, you still need to write your custom plugin in c++. after reading this tutorial. you can use plugin/PReLUPlugin as your template, and write your implementation according to my comments.
 
 ## nvinfer1::IPluginV2/IPluginV2Ext/IPluginV2IOExt/IPluginV2DynamicExt
 
@@ -66,25 +66,25 @@ public:
 };
 ```
 
-### Workflow of IPluginV2 plugin
+## Workflow of IPluginV2 plugin
 
-#### Parse phase
+### Parse phase
 
 In parse phase tensorrt will create every instance of custom plugin of your model, and get output counts and dimensions of your custom layer by getNbOputputs() and getOutputDimensions(), for build the whole workflow of your model, if the output counts and dimensions do not match the next layer, will bring parse failure. so if your model parse fails, you can check this two function, see if they return correct output counts and dimensions.
 
-#### Build engine phase
+### Build engine phase
 
 At engine building phase, tensorrt will call supportFormat() check the support formats of your custom plugin, it depend on your implementation. and when building the engine, tensorrt will call configureWithFormat(), according you configuration to set the plugin with proper datatype and plugin format.also at this phase, will call getWorkspaceSize() which is not important at all. and at last, will call initialize() to initialize your plugin.when finish initialize, your custom plugin is ready for execution. when you call destroy() of builder,network or engine, they will call plugin's destroy() and destruct the plugin. 
 
-#### Save engine phase
+### Save engine phase
 
 For save engine, tensorrt will call getSerializationSize() and serialize() to get size it need for serialize and serialize your custom plugin to engine file
 
-#### Run engine phase
+### Run engine phase
 
 Will call enqueue()
 
-#### Infer with engine file
+### Infer with engine file
 
 When deserialize and infer with deserialized engine, at first it will call SamplePlugins(const void *data, size_t length) deserialize the plugin from buffer, and initialize with initialize(), and call enqueue when infer. and when all infer was done, call terminate() to release resources.
 
