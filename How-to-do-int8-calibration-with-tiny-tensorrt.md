@@ -3,7 +3,7 @@ tiny-tensorrt provide a easy-to-use calibration solution now. you can use python
 
 following steps below:
 
-1. generate the npz calibration data, you can do pre-processing with python, it's pretty easy.
+1. generate the npz calibration data, you can do pre-processing with python, it's pretty easy. eg.
 
 ```python
 import numpy as np
