@@ -1,11 +1,11 @@
 
-unit test - P0
+~~unit test - P0~~
 
-backward compatibility - P0
+~~backward compatibility - P0~~
 
 ~~custom verbose log -P0~~
 
-refactor - P2
+~~refactor - P2~~
 
 ~~update doc to the wiki - P0~~
 
