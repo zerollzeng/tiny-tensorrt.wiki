@@ -15,11 +15,11 @@ dynamic shape with int8 calibration - P1
 
 ~~add trt lib path in cmakelist.txt - P1~~
 
-enable plugin when building engine - P0
+~~enable plugin when building engine - P0~~
 
 multi-model inference - P2
 
-in device data copy - p2
+~~in device data copy - p2~~
 
 debug build - P0
 
