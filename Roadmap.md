@@ -30,3 +30,5 @@ enable cuda graph - P0
 ~~move int8 calibration sample to wiki - P0~~
 
 specify workspace size - P0
+
+date transfer all in once - P2
