@@ -14,3 +14,5 @@ specify workspace size - P0
 date transfer all in once - P2
 
 add namespace - P0
+
+runMode API is not good - P2
