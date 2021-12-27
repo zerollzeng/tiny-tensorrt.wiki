@@ -15,3 +15,5 @@ add namespace - P2
 
 build engine with name - p2
 
+set tactic source - P2
+
