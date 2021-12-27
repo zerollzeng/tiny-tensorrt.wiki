@@ -9,10 +9,9 @@ debug build - P0
 
 enable cuda graph - P0
 
-specify workspace size - P0
-
 date transfer all in once - P2
 
-add namespace - P0
+add namespace - P2
 
-runMode API is not good - P2
+build engine with name - p2
+
