@@ -17,3 +17,5 @@ build engine with name - p2
 
 set tactic source - P2
 
+Add some debug logging - P2
+
