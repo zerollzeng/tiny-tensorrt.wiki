@@ -17,5 +17,7 @@ build engine with name - p2
 
 set tactic source - P2
 
+support dynamic shape when deserializing engine. - P0
+
 Add some debug logging - P2
 
