@@ -12,7 +12,7 @@ Welcome to the tiny-tensorrt wiki!
 
 * When you met any problems or have any questions with TensorRT, [Official Developer Guide](https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html) should be the first material to search/read. Especially [Performance Best Practice](https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html#performance) and [Troubleshooting](https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html#performance)
 
-* If possible, choose ONNX first, I know there are [TF-TRT](https://github.com/tensorflow/tensorrt) or [torch2trt](https://github.com/NVIDIA-AI-IOT/torch2trt), but they are hard to debug and when you meet any problem, they are more difficult to debug.
+* If possible, choose ONNX first, I know there are [TF-TRT](https://github.com/tensorflow/tensorrt) or [torch2trt](https://github.com/NVIDIA-AI-IOT/torch2trt), but when you meet any problem, they are more difficult to debug.
 
 * If you want to report a bug on TensorRT, try to reproduce it with [trtexec](https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html#command-line-programs) should be your first choice. please attach the onnx model, trtexec log with --verbose, and your env setup.
 
